@@ -443,6 +443,11 @@ const sendTemporaryPasswordEmail = async (
       </tr>
     </table>
 
+    <p style="margin: 18px 0 0; color: ${COLORS.muted};">
+      You can also sign in with this email address (<strong>${escapeHtml(to)}</strong>)
+      instead of the house number.
+    </p>
+
     <p style="margin: 22px 0 0;">
       <strong>Important:</strong> Please sign in and change your
       temporary password immediately. Your account requires a

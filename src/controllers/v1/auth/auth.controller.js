@@ -56,6 +56,24 @@ const unlinkSpouseIfLinkedToMember = async (spouseId, memberId) => {
   );
 };
 
+/* Turns 12, "12" or "name@example.com" into a database filter (null when not usable) */
+const resolveLoginLookup = (identifier) => {
+  if (typeof identifier === 'number') {
+    return Number.isFinite(identifier) ? { houseNumber: identifier } : null;
+  }
+  if (!isStr(identifier)) return null;
+
+  const text = identifier.trim();
+  if (!text || text.length > 254) return null;
+
+  if (text.includes('@')) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text) ? { email: text.toLowerCase() } : null;
+  }
+
+  const houseNumber = Number(text);
+  return Number.isFinite(houseNumber) ? { houseNumber } : null;
+};
+
 /**
  * Register a new member
  * POST /register
@@ -215,19 +233,22 @@ exports.register = async (req, res, next) => {
  */
 exports.login = async (req, res, next) => {
   try {
-    const { houseNumber, password } = req.body;
-    const normalizedHouseNumber = Number(houseNumber);
+    const { password } = req.body;
 
-    /* Check for null/undefined explicitly (0 is valid for admin) */
-    if (houseNumber == null || !isStr(password) || !password || Number.isNaN(normalizedHouseNumber)) {
+    const lookup = resolveLoginLookup(
+      req.body.identifier ?? req.body.email ?? req.body.houseNumber
+    );
+
+    /* 0 is a valid house number (admin), so only reject unusable values */
+    if (!lookup || !isStr(password) || !password) {
       return res.status(400).json({
         success: false,
-        message: 'House number and password are required'
+        message: 'House number or email, and password are required'
       });
     }
 
     /* Lookup member by house number (family head first, so the result is always the same member) */
-    const member = await Member.findOne({ houseNumber: normalizedHouseNumber })
+    const member = await Member.findOne(lookup)
       .sort({ isFamilyHead: -1, _id: 1 })
       .select('+failedLoginAttempts +lockUntil')
       .lean();
