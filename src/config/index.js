@@ -41,7 +41,10 @@ const config = {
   EMAIL_FROM: process.env.EMAIL_FROM || 'noreply@entearazhy.com',
 
   /* Frontend Configuration */
-  FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000'
+  FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
+
+  // Upload Photo
+  FIREBASE_STORAGE_BUCKET: process.env.FIREBASE_STORAGE_BUCKET
 };
 
 const required = ['MONGO_URI', 'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET', 'EMAIL_USER', 'EMAIL_PASSWORD'];

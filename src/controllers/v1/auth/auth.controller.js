@@ -14,6 +14,7 @@ const {
   generateRefreshToken,
   verifyRefreshToken
 } = require('../../../lib/jwt');
+const { attachFamilyPhotoUrls } = require('../../../lib/storage');
 
 /* ========== Helpers ========== */
 
@@ -337,6 +338,8 @@ exports.login = async (req, res, next) => {
     delete memberObj.password;
     delete memberObj.failedLoginAttempts;
     delete memberObj.lockUntil;
+
+    await attachFamilyPhotoUrls([memberObj.familyId]);
 
     res.status(200).json({
       success: true,

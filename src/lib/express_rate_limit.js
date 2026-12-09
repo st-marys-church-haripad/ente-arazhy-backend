@@ -34,4 +34,24 @@ limiter.sensitiveLimiter = rateLimit({
   message: tooManyRequests('Too many requests, please try again later.')
 });
 
+// Downloads: per logged-in member (route runs after authenticate)
+limiter.exportLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  keyGenerator: (req) => String(req.userId || 'anonymous'),
+  message: tooManyRequests('Too many downloads. Please try again later.')
+});
+
+// Photo uploads: per logged-in member (route runs after authenticate)
+limiter.uploadLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  keyGenerator: (req) => String(req.userId || 'anonymous'),
+  message: tooManyRequests('Too many uploads. Please try again later.')
+});
+
 module.exports = limiter;
