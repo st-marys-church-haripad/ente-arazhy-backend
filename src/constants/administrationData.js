@@ -35,12 +35,12 @@ exports.ADMINISTRATION_SECTIONS = [
         phone: '+91 9605102044',
       },
       {
-        name: 'Jacob Samuel',
+        name: 'Sri. Jacob Samuel',
         role: 'Trustee · Kaleekaleth S J Villa',
         phone: '+91 9446193920',
       },
       {
-        name: 'Anil Chacko',
+        name: 'Sri. Anil Chacko',
         role: 'Secretary · Mangattusheriyil',
         phone: '+91 9496113187',
       },
@@ -50,52 +50,52 @@ exports.ADMINISTRATION_SECTIONS = [
     title: 'Managing Committee',
     members: [
       {
-        name: 'C. T. Samuel',
+        name: 'Sri. C. T. Samuel',
         role: 'Kannileth',
         phone: '',
       },
       {
-        name: 'Shabu Joseph',
+        name: 'Sri. Shabu Joseph',
         role: 'Chanaamcheriyil',
         phone: '',
       },
       {
-        name: 'Georgekutty',
+        name: 'Sri. Georgekutty',
         role: 'Paadiparambil',
         phone: '',
       },
       {
-        name: 'Idiculla John',
+        name: 'Sri. Idiculla John',
         role: 'Mangattusheril Sukritham',
         phone: '',
       },
       {
-        name: 'S Rajan',
+        name: 'Sri. S Rajan',
         role: 'Cheriyilethu Thekkathil',
         phone: '',
       },
       {
-        name: 'B Babu',
+        name: 'Sri. B Babu',
         role: 'Pooyapallil Akhil Villa',
         phone: '',
       },
       {
-        name: 'John K Babu',
+        name: 'Sri. John K Babu',
         role: 'Anugraha',
         phone: '',
       },
       {
-        name: 'Ponnamma Joy',
+        name: 'Sri. Ponnamma Joy',
         role: 'Vattapallitharayil',
         phone: '',
       },
       {
-        name: 'N K Annamma',
+        name: 'Sri. N K Annamma',
         role: 'Nelpurayil',
         phone: '',
       },
       {
-        name: 'Selin Varghese',
+        name: 'Smt. Selin Varghese',
         role: 'Kadavil aashirvaadh',
         phone: '',
       },
@@ -105,12 +105,12 @@ exports.ADMINISTRATION_SECTIONS = [
     title: 'Auditors',
     members: [
       {
-        name: 'K Kuttan',
+        name: 'Sri. K Kuttan',
         role: 'Thekkuvadakkethu',
         phone: '',
       },
       {
-        name: 'Sunny Abraham',
+        name: 'Sri. Sunny Abraham',
         role: 'Nelpura Kizhakkathil',
         phone: '',
       },
@@ -120,12 +120,12 @@ exports.ADMINISTRATION_SECTIONS = [
     title: 'Perunnal & Carol Committee',
     members: [
       {
-        name: 'Regi Easso',
+        name: 'Sri. Regi Easso',
         role: 'Perunnal Convenor',
         phone: '+91 9497395610',
       },
       {
-        name: 'Ribin Raju',
+        name: 'Sri. Ribin Raju',
         role: 'Carol Convenor',
         phone: '+91 9207516225',
       }

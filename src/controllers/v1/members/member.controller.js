@@ -1,7 +1,6 @@
 const Member = require('../../../models/member.model');
 const Family = require('../../../models/family.model');
 const Token = require('../../../models/token.model');
-const { attachFamilyPhotoUrls } = require('../../../lib/storage');
 
 /* ========== Helpers ========== */
 
@@ -76,7 +75,7 @@ const removeMemberFromFamily = async (familyId, memberId) => {
 
 const familyPopulate = {
   path: 'familyId',
-  select: 'familyName address headMemberId memberIds photoPath photoUpdatedAt',
+  select: 'familyName address headMemberId memberIds',
   populate: [
     { path: 'headMemberId', select: 'firstName lastName fullName' },
     { path: 'memberIds', model: 'Member', select: 'firstName lastName fullName gender phone email avatarUrl spouseId bloodGroup profession' }
@@ -301,8 +300,6 @@ exports.getMembers = async (req, res, next) => {
         .lean()
     ]);
 
-    await attachFamilyPhotoUrls(members.map((member) => member.familyId));
-
     for (const member of members) {
       // Remove spouseId from response
       delete member.spouseId;
@@ -340,8 +337,6 @@ exports.getMemberById = async (req, res, next) => {
         message: 'Member not found'
       });
     }
-
-    await attachFamilyPhotoUrls([member.familyId]);
 
     // Remove spouseId from response
     delete member.spouseId;

@@ -23,9 +23,6 @@ const familySchema = new mongoose.Schema({
 
   address: String,
 
-  photoPath: String,
-  photoUpdatedAt: Date,
-
   headMemberId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Member",

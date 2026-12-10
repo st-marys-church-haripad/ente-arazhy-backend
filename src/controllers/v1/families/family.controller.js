@@ -1,6 +1,5 @@
 const Family = require('../../../models/family.model');
 const Member = require('../../../models/member.model');
-const { attachFamilyPhotoUrls } = require('../../../lib/storage');
 
 const isAdminOrVicar = (user) => user?.role === 'ADMIN' || user?.role === 'VICAR';
 
@@ -66,8 +65,6 @@ exports.getFamilies = async (req, res, next) => {
       .skip(skip)
       .lean();
 
-    await attachFamilyPhotoUrls(families);
-
     res.status(200).json({
       success: true,
       count: families.length,
@@ -99,8 +96,6 @@ exports.getFamilyById = async (req, res, next) => {
       });
     }
 
-    await attachFamilyPhotoUrls([family]);
-
     res.status(200).json({
       success: true,
       data: family
@@ -130,8 +125,6 @@ exports.getFamilyMembers = async (req, res, next) => {
     }
 
     const members = family?.memberIds || [];
-
-    await attachFamilyPhotoUrls([family]);
 
     res.status(200).json({
       success: true,
@@ -189,8 +182,6 @@ exports.updateFamily = async (req, res, next) => {
         message: 'Family not found'
       });
     }
-
-    await attachFamilyPhotoUrls([family]);
 
     res.status(200).json({
       success: true,
