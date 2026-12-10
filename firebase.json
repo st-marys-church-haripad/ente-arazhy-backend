@@ -10,8 +10,7 @@
         ".git",
         "firebase-debug.log",
         "firebase-debug.*.log",
-        "*.local",
-        "**/serviceAccountKey*.json"
+        "*.local"
       ]
     }
   ]
