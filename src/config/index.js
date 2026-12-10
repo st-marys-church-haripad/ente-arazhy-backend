@@ -44,7 +44,7 @@ const config = {
   FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
 
   // Upload Photo
-  STORAGE_BUCKET_NAME: process.env.STORAGE_BUCKET_NAME
+  FIREBASE_STORAGE_BUCKET: process.env.FIREBASE_STORAGE_BUCKET
 };
 
 const required = ['MONGO_URI', 'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET', 'EMAIL_USER', 'EMAIL_PASSWORD'];

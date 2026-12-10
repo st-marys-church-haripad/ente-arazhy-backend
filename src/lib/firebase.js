@@ -10,7 +10,7 @@ const app = getApps().length
   ? getApps()[0]
   : initializeApp({
       credential: cert(serviceAccount),
-      storageBucket: process.env.STORAGE_BUCKET_NAME
+      storageBucket: process.env.FIREBASE_STORAGE_BUCKET
     });
 
 const bucket = getStorage(app).bucket();
